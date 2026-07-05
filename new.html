@@ -200,47 +200,18 @@ nav:not(.scrolled) .hamburger .line{background:var(--white)}
   background:var(--dark);
 }
 .cine-image{
-  position:absolute;inset:0;
+  position:absolute;inset:0;z-index:0;
   background-image:url('https://images.unsplash.com/photo-1504735432588-ab3bf116740f?q=80&w=2400&auto=format&fit=crop');
   background-position:center;background-repeat:no-repeat;
   background-size:170%;
   filter:grayscale(.15) brightness(.62) contrast(1.05);
   clip-path:polygon(25% 25%,75% 25%,75% 75%,25% 75%);
   will-change:clip-path,background-size;
+  pointer-events:none;
 }
 .cine-image::after{
   content:'';position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(15,13,26,.15),rgba(15,13,26,.55) 80%);
-}
-.cine-scan{
-  position:relative;z-index:3;
-  display:flex;flex-direction:column;align-items:center;gap:14px;
-  pointer-events:none;
-}
-.scan-tag{
-  font-family:'Montserrat',sans-serif;font-weight:400;
-  font-size:11px;letter-spacing:3px;text-transform:uppercase;
-  color:var(--white);
-  padding:9px 18px;border:1px solid rgba(255,255,255,.3);border-radius:999px;
-  background:rgba(15,13,26,.35);backdrop-filter:blur(6px);
-  display:flex;align-items:center;gap:10px;
-}
-.scan-tag::before{
-  content:'';width:6px;height:6px;border-radius:50%;
-  background:var(--purple);
-  box-shadow:0 0 0 0 rgba(124,58,237,.7);
-  animation:scanPulse 1.4s ease-out infinite;
-}
-@keyframes scanPulse{
-  0%{box-shadow:0 0 0 0 rgba(124,58,237,.6)}
-  100%{box-shadow:0 0 0 10px rgba(124,58,237,0)}
-}
-.scan-bar{
-  width:220px;height:2px;background:rgba(255,255,255,.15);
-  border-radius:2px;overflow:hidden;
-}
-.scan-bar-fill{
-  width:0%;height:100%;background:var(--purple);border-radius:2px;
 }
 .cine-headline{
   position:absolute;z-index:4;
@@ -276,24 +247,15 @@ nav:not(.scrolled) .hamburger .line{background:var(--white)}
 }
 @keyframes cueDrop{0%{top:-100%}70%{top:100%}100%{top:100%}}
 
-.cine-evidence{
-  position:absolute;inset:0;top:100px;
-  max-width:1080px;margin:0 auto;left:0;right:0;padding:0 24px;
-  pointer-events:none;
-}
-.eimg{
-  position:absolute;
-  border-radius:14px;object-fit:cover;
-  box-shadow:0 30px 70px rgba(0,0,0,.45);
-  border:1px solid rgba(255,255,255,.1);
-  will-change:transform,opacity;
-}
-.eimg.e1{width:22%;max-width:230px;left:6%;top:14%}
-.eimg.e2{width:26%;max-width:270px;right:8%;top:6%}
-.eimg.e3{width:19%;max-width:200px;left:38%;top:58%}
-
 /* ═══ HERO ═══ */
-.hero{padding:140px 0 80px;min-height:92vh;display:flex;align-items:center}
+.hero{
+  position:relative;z-index:1;
+  background:var(--white);
+  margin-top:-260px;
+  border-radius:32px 32px 0 0;
+  box-shadow:0 -40px 60px rgba(0,0,0,.18);
+  padding:140px 0 80px;min-height:92vh;display:flex;align-items:center;
+}
 .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .hero-content{max-width:480px}
 .hero h1{
@@ -653,10 +615,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between}
   .cine-image{background-size:220%}
   .cine-headline{max-width:88%}
   .cine-headline p{max-width:100%}
-  .eimg.e1{width:34%;left:4%;top:10%}
-  .eimg.e2{width:38%;right:4%;top:56%}
-  .eimg.e3{display:none}
-  .hero{padding:120px 0 60px;min-height:auto}
+  .hero{padding:120px 0 60px;min-height:auto;margin-top:-160px;border-radius:24px 24px 0 0}
   .hero .wrap{grid-template-columns:1fr;gap:48px;text-align:center}
   .hero-content{max-width:100%}
   .hero-sub{margin-left:auto;margin-right:auto}
@@ -860,10 +819,6 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between}
 <section class="cine-hero" id="cineHero">
   <div class="cine-sticky" id="cineSticky">
     <div class="cine-image" id="cineImage"></div>
-    <div class="cine-scan" id="cineScan">
-      <span class="scan-tag">Analisando auto de infração</span>
-      <div class="scan-bar"><div class="scan-bar-fill" id="scanFill"></div></div>
-    </div>
     <div class="cine-headline" id="cineHeadline">
       <div class="eyebrow">Análise jurídica de multas</div>
       <h1>Toda multa carrega<br><em>uma chance de defesa.</em></h1>
@@ -873,11 +828,6 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between}
       <span>Role para analisar</span>
       <div class="cue-line"></div>
     </div>
-  </div>
-  <div class="cine-evidence">
-    <img class="eimg e1" alt="Análise do documento com lupa" src="https://images.unsplash.com/photo-1637763723578-79a4ca9225f7?q=80&w=900&auto=format&fit=crop">
-    <img class="eimg e2" alt="Equipamento de fiscalização eletrônica" src="https://images.unsplash.com/photo-1735228060660-412a71e8a246?q=80&w=900&auto=format&fit=crop">
-    <img class="eimg e3" alt="Excesso de velocidade no painel" src="https://images.unsplash.com/photo-1498887960847-2a5e46312788?q=80&w=900&auto=format&fit=crop">
   </div>
 </section>
 
@@ -1438,11 +1388,8 @@ document.querySelectorAll('.reason').forEach(function(r){ reasonObserver.observe
   var cineHero = document.getElementById('cineHero');
   if(cineHero){
     var cineImage = document.getElementById('cineImage');
-    var cineScan = document.getElementById('cineScan');
     var cineHeadline = document.getElementById('cineHeadline');
     var cineCue = document.getElementById('cineCue');
-    var scanFill = document.getElementById('scanFill');
-    var eimgs = Array.prototype.slice.call(document.querySelectorAll('.eimg'));
 
     function clamp(v,a,b){ return Math.min(Math.max(v,a),b); }
     function lerp(a,b,t){ return a+(b-a)*t; }
@@ -1460,26 +1407,18 @@ document.querySelectorAll('.reason').forEach(function(r){ reasonObserver.observe
       var bgP = clamp(progress / 0.7, 0, 1);
       cineImage.style.backgroundSize = lerp(170, 100, bgP) + '%';
 
-      cineScan.style.opacity = clamp(1 - progress/0.45, 0, 1);
-      scanFill.style.width = (openP*100) + '%';
       cineCue.style.opacity = clamp(1 - progress/0.12, 0, 1);
 
-      var hIn = clamp((progress-0.52)/0.18, 0, 1);
-      var hOut = clamp((progress-0.86)/0.14, 0, 1);
+      var hIn = clamp((progress-0.5)/0.18, 0, 1);
+      var hOut = clamp((progress-0.7)/0.1, 0, 1);
       cineHeadline.style.opacity = hIn * (1-hOut);
       cineHeadline.style.transform = 'translateY(' + lerp(28,0,hIn) + 'px)';
       cineHeadline.classList.toggle('is-visible', hIn > 0.5 && hOut < 0.5);
 
-      cineImage.style.opacity = 1 - clamp((progress-0.86)/0.14, 0, 1);
-
-      eimgs.forEach(function(img, i){
-        var dir = i % 2 === 0 ? 1 : -1;
-        var yOff = lerp(70, -30, progress) * (i+1) * 0.35 * dir;
-        var evIn = clamp((progress-0.1)/0.35, 0, 1);
-        var evOut = clamp((progress-0.7)/0.3, 0, 1);
-        img.style.opacity = evIn * (1-evOut);
-        img.style.transform = 'translateY('+yOff+'px) scale('+lerp(0.92,1,evIn)+')';
-      });
+      /* A imagem não desaparece: ela fica fixa como um "falso" background.
+         O hero (branco, em fluxo normal, logo depois no HTML) sobe por
+         cima dela conforme o usuário rola, dando a impressão de que
+         está passando por cima da imagem. */
     }
 
     var cineTicking = false;
